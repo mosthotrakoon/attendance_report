@@ -18,11 +18,11 @@ log_file = os.path.join(LOG_DIR, f"log_{current_date}.txt")
 # สร้างไฟล์ใหม่ถ้าไม่มี
 if not os.path.exists(attendance_file):
     with open(attendance_file, "w") as f:
-        f.write(f"[Attendance at {datetime.now().strftime('%d/%m/%Y')}]\n")
+        f.write(f"[Attendance at {datetime.now().strftime('%d/%m/%Y')}]")
 
 if not os.path.exists(log_file):
     with open(log_file, "w") as f:
-        f.write(f"[Log session {datetime.now().strftime('%d/%m/%Y')}]\n")
+        f.write(f"[Log session {datetime.now().strftime('%d/%m/%Y')}]")
 
 # โหลดข้อมูลจากไฟล์
 attendance_data = []
@@ -42,7 +42,7 @@ def add_record(student_id):
 
     # เขียนข้อมูล attendance ใหม่ทั้งหมดเพื่อให้เรียงลำดับ
     with open(attendance_file, "w") as f:
-        f.write(f"[Attendance at {datetime.now().strftime('%d/%m/%Y')}]\n")
+        f.write(f"[Attendance at {datetime.now().strftime('%d/%m/%Y')}]")
         for id in attendance_data:
             f.write(f"{id}\n")
 
@@ -81,5 +81,35 @@ if os.path.exists(log_file):
             columns=["ลำดับ", "Student ID", "Timestamp"]
         )
         log_df = log_df.drop(columns=["ลำดับ"])
+
+        # ใช้ CSS เพื่อปรับแต่งสีของตาราง
         st.write(f"### บันทึกการเช็คชื่อ ({datetime.now().strftime('%d/%m/%Y')})")
-        st.dataframe(log_df, use_container_width=True)
+        st.markdown(
+            """
+            <style>
+            .custom-table {
+                margin: 0 auto;
+                border-collapse: collapse;
+                width: 100%;
+            }
+            .custom-table th, .custom-table td {
+                border: 1px solid #ddd;
+                padding: 8px;
+            }
+            .custom-table th {
+                background-color: #4CAF50;
+                color: white;
+            }
+            .custom-table tr:nth-child(even) {
+                background-color: #f2f2f2;
+            }
+            .custom-table tr:hover {
+                background-color: #ddd;
+            }
+            </style>
+            """,
+            unsafe_allow_html=True
+        )
+
+        # แสดงตารางในรูป HTML
+        st.markdown(log_df.to_html(classes='custom-table', index=False), unsafe_allow_html=True)
