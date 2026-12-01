@@ -1,0 +1,4 @@
+attendance_record/
+log/
+__pycache__/
+.venv/
